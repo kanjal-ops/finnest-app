@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e94b98">
+  <meta name="description" content="FINNEST helps students build better money habits.">
+  <title>FINNEST | Smart Student Money Manager</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><div class="logo">F</div><div><h1>FINNEST</h1><p>Build Better Money Habits</p></div></div>
+    <span class="tag">STUDENT EDITION</span>
+  </header>
+  <main class="wrap">
+    <section class="summary-grid">
+      <article class="card balance"><span>Available balance</span><strong id="balance">₹0.00</strong><small>Income minus expenses</small></article>
+      <article class="card"><span>Total income</span><strong id="incomeTotal">₹0.00</strong></article>
+      <article class="card"><span>Total expenses</span><strong id="expenseTotal">₹0.00</strong></article>
+    </section>
+
+    <section class="card">
+      <h2>＋ Add a transaction</h2>
+      <form id="transactionForm" class="form-grid">
+        <label>Type<select id="type"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+        <label>Amount (₹)<input id="amount" type="number" min="0.01" step="0.01" placeholder="e.g. 150" required></label>
+        <label>Category<select id="category"><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Entertainment</option><option>Other</option><option>Allowance</option><option>Part-time work</option><option>Gift</option></select></label>
+        <label>Note<input id="note" maxlength="70" placeholder="What was it for?"></label>
+        <button class="primary full" type="submit">Add transaction</button>
+      </form>
+      <p id="formMessage" class="hint" aria-live="polite">Use sample amounts for your demo. Data stays in this browser.</p>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><h2>Transaction history</h2><button class="quiet" id="clearTransactions" type="button">Clear all</button></div>
+      <div id="transactions" class="transactions"><p class="empty">No transactions yet. Add one above.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>Before You Spend 🛍️</h2>
+      <p class="muted">Check how a planned purchase fits your current balance.</p>
+      <div class="form-grid">
+        <label>Planned purchase (₹)<input id="purchaseAmount" type="number" min="0" step="0.01" placeholder="e.g. 500"></label>
+        <button class="secondary" id="checkPurchase" type="button">Check purchase</button>
+      </div>
+      <p id="purchaseResult" class="result" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Monthly Smart Budget</h2>
+      <div class="form-grid">
+        <label>Monthly budget limit (₹)<input id="budgetInput" type="number" min="0" step="0.01" placeholder="Set your budget"></label>
+        <button class="secondary" id="saveBudget" type="button">Save budget</button>
+      </div>
+      <div class="progress"><div id="budgetBar"></div></div>
+      <p id="budgetStatus" class="muted">Set a budget to begin tracking.</p>
+    </section>
+
+    <section class="card">
+      <h2>🎯 Savings Goals</h2>
+      <form id="goalForm" class="form-grid">
+        <label>Goal name<input id="goalName" maxlength="40" placeholder="e.g. New books" required></label>
+        <label>Target amount (₹)<input id="goalTarget" type="number" min="1" step="0.01" placeholder="e.g. 2000" required></label>
+        <button class="primary full" type="submit">Add savings goal</button>
+      </form>
+      <div id="goals" class="goal-list"><p class="empty">No savings goals yet.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>📊 Expense Analytics</h2>
+      <div id="analytics"><p class="empty">Add expenses to see your spending breakdown.</p></div>
+    </section>
+
+    <section class="card">
+      <h2>📅 Monthly Report</h2>
+      <div class="report-grid">
+        <div><span>Income this month</span><strong id="monthIncome">₹0.00</strong></div>
+        <div><span>Expenses this month</span><strong id="monthExpense">₹0.00</strong></div>
+        <div><span>Monthly balance</span><strong id="monthBalance">₹0.00</strong></div>
+      </div>
+      <button class="secondary" id="downloadReport" type="button">Download CSV report</button>
+    </section>
+
+    <section class="card health-card">
+      <h2>💗 FINNEST Financial Health</h2>
+      <p class="muted">A simple learning indicator based on your recorded habits, not a credit score.</p>
+      <div class="score-ring" id="scoreRing"><div><strong id="healthScore">0</strong><small>/100</small></div></div>
+      <h3 id="healthStatus">Getting started</h3>
+      <div id="healthBreakdown" class="breakdown"></div>
+      <h3>✨ Improvement tips</h3>
+      <div id="healthTips"></div>
+      <button class="secondary" id="refreshScore" type="button">Refresh my score</button>
+    </section>
+
+    <section class="card advisor">
+      <h2>🤖 Money Advisor</h2>
+      <p id="advisorText">Add a few transactions and set a budget to receive a helpful money tip.</p>
+    </section>
+    <p class="footnote">FINNEST is an educational demo. It does not connect to banks. Your entries are stored locally in this browser. Avoid entering sensitive or real account details.</p>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

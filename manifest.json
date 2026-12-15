@@ -1,0 +1,10 @@
+{
+  "name": "FINNEST - Smart Student Money Manager",
+  "short_name": "FINNEST",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff7fb",
+  "theme_color": "#e94b98",
+  "description": "Build better money habits with FINNEST.",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}
